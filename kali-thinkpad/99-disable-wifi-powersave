@@ -1,0 +1,5 @@
+#!/bin/sh
+# Disable WiFi powersave on interface up to keep SSH/capture stable when lid is closed
+if [ "$2" = "up" ]; then
+    iw dev "$1" set power_save off 2>/dev/null || true
+fi

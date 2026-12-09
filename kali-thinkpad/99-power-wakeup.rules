@@ -1,0 +1,4 @@
+# Keep AC / USB-C power sources and LID as wake-up sources so plugging in
+# power (or opening the lid) resumes the laptop from manual suspend.
+ACTION=="add", SUBSYSTEM=="power_supply", ATTR{power/wakeup}="enabled"
+ACTION=="add", SUBSYSTEM=="acpi", KERNEL=="PNP0C0D", ATTR{power/wakeup}="enabled"

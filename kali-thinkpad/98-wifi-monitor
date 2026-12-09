@@ -1,0 +1,32 @@
+#!/bin/sh
+# Put the MT7612U USB WiFi adapter into monitor mode, regardless of its
+# interface name (wlan1, wlan2, ...). Identified by USB VID:PID 0e8d:7612.
+# Invoked by NetworkManager on interface state changes: $1=iface $2=action.
+# Safe to call multiple times / from any up event.
+
+[ "$2" = "up" ] || exit 0
+
+for phy in /sys/class/ieee80211/phy*; do
+    [ -e "$phy/device/uevent" ] || continue
+    modalias=$(grep '^MODALIAS=' "$phy/device/uevent" 2>/dev/null) || continue
+    case "$modalias" in
+        *v0E8Dp7612*|*v0e8dp7612*) ;;
+        *) continue ;;
+    esac
+
+    for netdev in "$phy"/device/net/*; do
+        [ -d "$netdev" ] || continue
+        iface=$(basename "$netdev")
+
+        curtype=$(iw dev "$iface" info 2>/dev/null | awk '/type /{print $2; exit}')
+        [ "$curtype" = "monitor" ] && continue
+
+        # Try direct switch; fall back to down/set/up if the kernel refuses.
+        if ! iw dev "$iface" set monitor none 2>/dev/null; then
+            ip link set "$iface" down 2>/dev/null
+            iw dev "$iface" set type monitor 2>/dev/null
+            ip link set "$iface" up 2>/dev/null
+        fi
+    done
+done
+exit 0
