@@ -1,0 +1,19 @@
+# ============================================================
+# 高级可选：sdk_personal.local（日常无需配置，可整文件留空）
+# 备份脚本内置自动探测表已覆盖常见 SDK（Android/ESP-IDF/Emscripten/
+# Flutter/Cocos/conda/pyenv/SDKMAN/Go/Rust），只有【表外私有工具】
+# 才需要本文件登记。模板可提交入库：cp sdk_personal.local.example sdk_personal.local
+# 原理: 与 docker-compose.yml + .env 同款「主配置 + 本地覆盖」模式
+#   · 主脚本内置自动探测表 = 通用默认（入库）
+#   · sdk_personal.local    = 私有补充（同目录即自动生效，.gitignore 排除）
+#   · 纯数据文件、不执行代码；主脚本只做逐行文本解析
+# ------------------------------------------------------------
+# 条目格式（每行一条，# 开头为注释）：
+#   路径|说明                 常规探测    例: ~/esp|ESP-IDF 系列 SDK
+#   a|路径|说明               通配探测    （目录名带版本/架构，如 xxx_osx-arm64）
+#   路径写 ~/ 开头或绝对路径；备份时写入 MANUAL_INSTALLS.txt
+# ============================================================
+
+# ---- 示例（取消注释即生效）----
+# ~/esp|ESP-IDF 系列 SDK
+# a|~/some-tool_osx-arm64|some-tool（arm64）

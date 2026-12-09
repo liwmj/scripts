@@ -17,6 +17,7 @@
 ```text
 ssl/             acme.sh + DNS-01 证书签发/部署/卸载
 kali-thinkpad/   Kali ThinkPad 合盖不睡眠与 S4 休眠唤醒配置示例
+macos-backup/    macOS 开发环境备份 / 恢复（Intel↔ARM 换机迁移）
 AUDIT.md         融合取舍明细
 ```
 
@@ -38,6 +39,10 @@ sudo ./ssl/uninstall-acme.sh
 
 # 恢复 Kali ThinkPad 配置到指定 SSH 主机
 ./kali-thinkpad/restore.sh kali
+
+# macOS 换机备份 / 恢复（详见 macos-backup/README.md）
+./macos-backup/macos_backup_arm.sh ~/iCloud/
+./macos-backup/macos_restore_arm2arm.sh dev_backup_xxx.tar.gz --dry-run
 ```
 
 ## 注意

@@ -13,6 +13,7 @@
 | deploy | `ssl/uninstall-acme.sh` | `ssl/uninstall-acme.sh` | 幂等卸载，不删除已部署证书 |
 | deploy | `LICENSE` | `LICENSE` | MIT 许可 |
 | 本地备份 | `kali-sleep-config-backup/*` | `kali-thinkpad/` | 已在真机验证：合盖不睡眠、S4 插电唤醒、WiFi monitor 自动恢复、WiFi 省电关闭；新增 `restore.sh` 用于一键上传到远端 |
+| `liwmj/macos-backup-and-restore` | 4 个 .sh + README + `sdk_personal.local.example` | `macos-backup/` | 2026-09 仍在维护，零配置 SDK 探测、明确不备份私钥/Keychain/token，脚本 `bash -n` 通过；原仓库保留不动 |
 
 ## 丢弃：liwmj/scripts 全量遗留目录
 
@@ -47,7 +48,8 @@
 
 ## 结论
 
-新仓库只保留两类资产：
+新仓库保留三类资产：
 
 1. 仍可维护、参数化后通用的 SSL 自动化脚本。
 2. 经过真机验证、但明确标注为设备样板的 Kali ThinkPad 休眠唤醒配置。
+3. 零配置、跨架构（Intel↔ARM）的 macOS 开发环境备份 / 恢复脚本。

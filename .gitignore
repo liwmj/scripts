@@ -3,3 +3,12 @@
 *.tmp
 __pycache__/
 .venv/
+
+# macOS 备份脚本的运行产物 / 私有覆盖配置
+sdk_personal.local
+dev_backup_*/
+*.tar.gz
+manual-apps/
+brew_services.txt
+fonts-backup.tar.gz
+iterm2-profile.plist
