@@ -37,6 +37,14 @@
 | `pl/` | 上游许可证文本集合，不属于脚本资产；新仓库用根 `LICENSE` |
 | `tools/SwitchySharp.crx`、`tools/wps_symbol_fonts.zip` | 二进制工具包/字体，来源与许可不适合随脚本仓库分发 |
 
+## GitHub 执行记录（2026-12-09）
+
+- 删除前已完整镜像备份旧 fork：`_github-backups/liwmj-scripts-fork.git`，`git fsck` 通过，HEAD `4d04ee21aaae5f7ae72d2486d2b8fd1c59915867`。
+- 旧 fork 已改名为 `liwmj/scripts-fork-archive` 以释放名称，仓库仍存在，可完全恢复。
+- 新建自有仓库 `liwmj/scripts`，public，默认分支 `main`，已推送 13 个文件、1 个初始提交 `5fecb09`。
+- 当前 `gh` token 缺少 `delete_repo` scope，因此 `liwmj/scripts-fork-archive` 尚未删除；需补齐权限后删除，或在 GitHub 网页端删除。
+- `liwmj/deploy` 本轮未改动。
+
 ## 结论
 
 新仓库只保留两类资产：

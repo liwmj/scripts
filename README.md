@@ -44,4 +44,9 @@ sudo ./ssl/uninstall-acme.sh
 
 - 不要把 AccessKey、SecretKey、邮箱、域名等敏感信息写进仓库；用命令行参数或环境变量传入。
 - `kali-thinkpad/` 是具体设备配置样板，不是通用 Linux 配置；复用时请按硬件/发行版调整。
-- 仓库当前处于本地准备状态，GitHub 远端变更需单独确认后执行。
+## 仓库
+
+- 地址：https://github.com/liwmj/scripts
+- 克隆：`git clone git@github.com:liwmj/scripts.git`
+- 本仓库为自有仓库，不再是 fork；默认分支 `main`。
+- 融合取舍见 `AUDIT.md`。
