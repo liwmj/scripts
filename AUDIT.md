@@ -15,6 +15,7 @@
 | 本地备份 | `kali-sleep-config-backup/*` | `linux-laptop/` | 已在真机验证：合盖不睡眠、S4 插电唤醒、WiFi monitor 自动恢复、WiFi 省电关闭；新增 `restore.sh` 一键上传。4 个文件均非品牌/发行版专属，2026-12-10 从 `kali-thinkpad/` 重命名 |
 | `liwmj/macos-backup-and-restore` | 4 个 .sh + README + `sdk_personal.local.example` | `macos-backup/` | 2026-09 仍在维护，零配置 SDK 探测、明确不备份私钥/Keychain/token，脚本 `bash -n` 通过；原仓库保留不动 |
 | fork `xdtianyu/scripts` | 11 个通用小脚本，重写为 5 个工具 | `utils/` | 依赖开源工具或纯通用逻辑，去掉作者私人域名/Python2/硬编码凭证后重写纳入；详见 `utils/README.md` |
+| `liwmj/nrf-dongle-kit` | 完整 Python 包（28 tracked 文件） | `nrf-dongle-kit/` | 独立工具链，与 `linux-laptop/` 零文件重叠；用 `git subtree add` 并入，保留 `38cccba`/`a4763e4` 历史与 tag 语义。干净 venv 验证 import/CLI/测试（6 passed 4 skipped）/4 个固件 SHA256 全 OK |
 
 ## 丢弃：liwmj/scripts 遗留目录中不符合收录标准的部分
 
@@ -52,12 +53,14 @@
 - 当前 `gh` token 缺少 `delete_repo` scope，因此 `liwmj/scripts-fork-archive` 尚未删除；需补齐权限后删除，或在 GitHub 网页端删除。
 - `liwmj/deploy` 本轮未改动。
 - 2026-12-10 追加：按用户修订的筛选标准，从 fork 中重写纳入 5 个通用工具到 `utils/`，并在 `utils/README.md` 记录来源、依赖和自测结果。
+- 2026-12-10 追加：`git subtree add --prefix=nrf-dongle-kit <local-kit-repo> main`，合并提交 `5f45fe4` 记录来源 `a4763e4`。独立仓库 `liwmj/nrf-dongle-kit` 与三处仓库 URL（pyproject/README/update.py manifest）均保留原样，避免 Kali 上已装 v0.4.0 行为变化。
 
 ## 结论
 
-新仓库保留四类资产：
+新仓库保留五类资产：
 
 1. 仍可维护、参数化后通用的 SSL 自动化脚本。
 2. 经过真机验证的 Linux 笔记本休眠唤醒与 WiFi 抓包配置样板。
 3. 零配置、跨架构（Intel↔ARM）的 macOS 开发环境备份 / 恢复脚本。
 4. 源自 fork、依赖开源工具、重写后通用的小工具集（`utils/`）。
+5. nRF52840 Dongle 固件切换工具（`nrf-dongle-kit/`，subtree 并入的完整 Python 包）。

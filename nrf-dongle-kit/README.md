@@ -1,10 +1,14 @@
 # nrf-dongle-kit
 
-Repository: https://github.com/liwmj/nrf-dongle-kit
+原独立仓库：https://github.com/liwmj/nrf-dongle-kit
+2026-12-10 起以 `git subtree` 并入 `liwmj/scripts` 的 `nrf-dongle-kit/` 子目录，
+保留原有提交历史与 v0.3.0 / v0.4.0 tag 语义。独立仓库暂保留，安装 URL 未改。
 
 开箱即用的 **nRF52840 Dongle** 固件切换工具：内置 BLE Sniffer、Zigbee/802.15.4 Sniffer、MicroPython 三个已在真机验证过的 DFU 包，不需要另外依赖 `nrf-dongle-toolkit`，也不需要手工编辑绝对路径。
 
-> 状态：v0.3.0。补丁引擎、内置固件校验、干净环境 `setup`、页对齐打包均已自动化验证；真机刷写切换此前已在 Kali + nRF52840 Dongle 上验证。macOS/Windows 设备检测为代码支持，未做真机验证。
+> 状态：v0.4.0（tag `v0.4.0`）。补丁引擎、内置固件校验、干净环境 `setup`、页对齐打包、受控固件更新均已自动化验证；真机刷写切换已在 Kali + nRF52840 Dongle 上验证。macOS/Windows 设备检测为代码支持，未做真机验证。
+>
+> 从本子目录安装：`pip install -e ./nrf-dongle-kit`（在 scripts 仓库根目录执行）。
 
 ## 它解决什么
 

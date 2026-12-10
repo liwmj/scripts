@@ -19,6 +19,7 @@ ssl/             acme.sh + DNS-01 证书签发/部署/卸载
 linux-laptop/    Linux 笔记本合盖不睡眠、S4 休眠唤醒与 WiFi 抓包配置
 macos-backup/    macOS 开发环境备份 / 恢复（Intel↔ARM 换机迁移）
 utils/           源自 fork、重写后通用的小工具（详见 utils/README.md）
+nrf-dongle-kit/  nRF52840 Dongle 固件切换工具（Python 包，subtree 并入，含历史）
 AUDIT.md         融合取舍明细
 ```
 
@@ -47,7 +48,18 @@ sudo ./ssl/uninstall-acme.sh
 
 # 通用小工具（autoindex 链接提取、aria2 提交、批量归档等）
 ./utils/autoindex-links.sh https://example.com/downloads/
+
+# nRF52840 Dongle 固件切换（在 scripts 仓库根目录）
+pip install -e ./nrf-dongle-kit
+nrf-dongle status
 ```
+
+## 关于 nrf-dongle-kit
+
+它是独立 Python 包，与 `linux-laptop/` 不重叠：后者管笔记本电源与 WiFi 网卡，
+前者管外接 USB dongle 的 BLE/Zigbee/MicroPython 固件。以 `git subtree` 并入，
+保留 `38cccba`/`a4763e4` 提交和 v0.3.0/v0.4.0 tag 语义；独立仓库与安装 URL
+暂不改动，避免影响 Kali 上已安装的 v0.4.0。详见 `nrf-dongle-kit/README.md`。
 
 ## 注意
 
