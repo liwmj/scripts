@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "updated": "2026-12-09",
+  "note": "Controlled update manifest. Versions here are reviewed before release; the CLI downloads and packs only after explicit user confirmation.",
+  "sources": {
+    "ble": {
+      "name": "BLE Sniffer",
+      "version": "4.1.1",
+      "url": "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-sniffer/sw/nrf_sniffer_for_bluetooth_le_4.1.1.zip",
+      "sha256": "26502447742346cd0b0c597564b12a621859ffd4ad05c029069c4fa22deddd40",
+      "archive": "zip",
+      "member": "hex/sniffer_nrf52840dongle_nrf52840_4.1.1.hex",
+      "usb_id": "1915:522a",
+      "hw_version": 52,
+      "sd_req": "0x00"
+    },
+    "zigbee": {
+      "name": "Zigbee/802.15.4 Sniffer",
+      "version": "0.8.0",
+      "url": "https://api.github.com/repos/nordicsemi/nRF-Sniffer-for-802.15.4/zipball/v0.8.0",
+      "sha256": "88cd029aad74e0b8606b056e9470c2942da4ec269af180c72a18c3078e2d2910",
+      "archive": "zip",
+      "member_suffix": "nrf802154_sniffer/nrf802154_sniffer_nrf52840dongle.hex",
+      "usb_id": "1915:154b",
+      "hw_version": 52,
+      "sd_req": "0x00"
+    },
+    "micropython": {
+      "name": "MicroPython PCA10059",
+      "version": "1.29.0",
+      "url": "https://micropython.org/resources/firmware/PCA10059-20260824-v1.29.0.hex",
+      "sha256": "053ae7526e6e63bfaf812ae4d99224ccb832babab74d4481304632fa491a43bd",
+      "archive": "hex",
+      "usb_id": "f055:9802",
+      "hw_version": 52,
+      "sd_req": "0x00"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.DS_Store
+
+# Upstream nrfutil source fixture (fetch on demand for patch tests)
+nrfutil-5.2.0/
+nrfutil-5.2.0.tar.gz
+_ref_*.py
+
+# Local runtime state
+.nrf-dongle-venv/
+.nrf-dongle-cache/

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nrf-dongle"
+version = "0.4.0"
+description = "Out-of-the-box firmware switching for nRF52840 Dongle (BLE/Zigbee sniffer, MicroPython)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = [
+  "pyserial>=3.5",
+  "intelhex>=2.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/liwmj/nrf-dongle-kit"
+Repository = "https://github.com/liwmj/nrf-dongle-kit"
+Issues = "https://github.com/liwmj/nrf-dongle-kit/issues"
+
+[project.scripts]
+nrf-dongle = "nrf_dongle.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nrf_dongle = [
+  "firmwares.json",
+  "firmware-sources.json",
+  "firmwares/*.zip",
+  "firmwares/*.hex",
+]

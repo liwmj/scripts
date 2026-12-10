@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "venv": "~/.nrf-dongle-venv",
+  "cache": "~/.nrf-dongle-cache",
+  "firmwares": {
+    "ble": {
+      "name": "BLE Sniffer 4.1.1",
+      "usb_id": "1915:522a",
+      "dfu_zip": "src/nrf_dongle/firmwares/ble_sniffer_4.1.1_dfu.zip",
+      "sha256": "edb818f2703d662d212561368d1396780190bc475e020080b58dbeeadab6a628",
+      "version": "4.1.1",
+      "hint": "Capture: tshark -i <port>-4.6 -a duration:10"
+    },
+    "zigbee": {
+      "name": "Zigbee/802.15.4 Sniffer",
+      "usb_id": "1915:154b",
+      "dfu_zip": "src/nrf_dongle/firmwares/zigbee_sniffer_dfu.zip",
+      "sha256": "8fbc7ab2b52c481a3f02d5d50e6da5e1e6b398966c39534d2d561a5757312e91",
+      "version": "0.8.0",
+      "hint": "Capture: sudo tshark -i <port> -a duration:10 (channel 11-26)"
+    },
+    "micropython": {
+      "name": "MicroPython v1.29.0",
+      "usb_id": "f055:9802",
+      "dfu_zip": "src/nrf_dongle/firmwares/micropython_v1.29.0_dfu.zip",
+      "sha256": "4213eda21323774acd70a4b4d6c8d41ee473c03c1a7802e34ab5e3a3794ffa78",
+      "version": "1.29.0",
+      "hint": "REPL: screen <port> 115200; print(sys.platform) -> nrf"
+    }
+  }
+}
