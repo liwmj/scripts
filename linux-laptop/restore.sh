@@ -63,6 +63,11 @@ upload_and_install() {
 }
 
 upload_and_install \
+    "wifi-monitor.conf" \
+    "/etc/NetworkManager/dispatcher.d/wifi-monitor.conf" \
+    "644"
+
+upload_and_install \
     "99-lid-ignore.conf" \
     "/etc/systemd/logind.conf.d/99-lid-ignore.conf" \
     "644"
@@ -89,7 +94,8 @@ ssh "$HOST" '
         /etc/systemd/logind.conf.d/99-lid-ignore.conf \
         /etc/udev/rules.d/99-power-wakeup.rules \
         /etc/NetworkManager/dispatcher.d/99-disable-wifi-powersave \
-        /etc/NetworkManager/dispatcher.d/98-wifi-monitor
+        /etc/NetworkManager/dispatcher.d/98-wifi-monitor \
+        /etc/NetworkManager/dispatcher.d/wifi-monitor.conf
     do
         if [ -e "$f" ]; then
             stat -c "%a %U:%G %n" "$f" 2>/dev/null || ls -l "$f"

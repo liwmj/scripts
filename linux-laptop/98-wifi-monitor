@@ -1,18 +1,54 @@
 #!/bin/sh
-# Put the MT7612U USB WiFi adapter into monitor mode, regardless of its
-# interface name (wlan1, wlan2, ...). Identified by USB VID:PID 0e8d:7612.
+# Put a USB WiFi adapter into monitor mode, regardless of its interface name.
+# Target devices are listed by USB VID:PID in wifi-monitor.conf next to this
+# script (one "vid:pid" per line, lowercase hex). If the config is missing,
+# only the built-in default MT7612U (0e8d:7612) is matched.
+#
 # Invoked by NetworkManager on interface state changes: $1=iface $2=action.
 # Safe to call multiple times / from any up event.
 
 [ "$2" = "up" ] || exit 0
 
-for phy in /sys/class/ieee80211/phy*; do
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+CONF="${CONF:-${SCRIPT_DIR}/wifi-monitor.conf}"
+SYSFS="${WIFI_MONITOR_SYSFS:-/sys/class/ieee80211}"
+
+# When a config file exists it is the single source of truth; otherwise fall
+# back to the built-in MT7612U default so the script works standalone.
+WIFI_MONITOR_DEVICES=""
+if [ -f "$CONF" ]; then
+    # Read only non-comment, non-empty lines; ignore inline comments and spaces.
+    while IFS= read -r line || [ -n "$line" ]; do
+        line=${line%%#*}
+        line=$(printf '%s' "$line" | tr -d '[:space:]')
+        [ -n "$line" ] || continue
+        case "$line" in
+            *:*) WIFI_MONITOR_DEVICES="${WIFI_MONITOR_DEVICES} ${line}" ;;
+            *)   echo "wifi-monitor: ignoring malformed entry: $line" >&2 ;;
+        esac
+    done < "$CONF"
+fi
+[ -n "$WIFI_MONITOR_DEVICES" ] || WIFI_MONITOR_DEVICES="0e8d:7612"
+
+# Match MODALIAS=usb:vVVVVpPPPP... against configured VID:PID pairs.
+# Both uppercase and lowercase modalias forms are accepted.
+modalias_matches() {
+    _m=$(printf '%s' "$1" | tr 'A-Z' 'a-z')
+    for pair in $WIFI_MONITOR_DEVICES; do
+        vid=${pair%%:*}
+        pid=${pair##*:}
+        [ -n "$vid" ] && [ -n "$pid" ] || continue
+        case "$_m" in
+            *"v${vid}p${pid}"*) return 0 ;;
+        esac
+    done
+    return 1
+}
+
+for phy in "$SYSFS"/phy*; do
     [ -e "$phy/device/uevent" ] || continue
     modalias=$(grep '^MODALIAS=' "$phy/device/uevent" 2>/dev/null) || continue
-    case "$modalias" in
-        *v0E8Dp7612*|*v0e8dp7612*) ;;
-        *) continue ;;
-    esac
+    modalias_matches "$modalias" || continue
 
     for netdev in "$phy"/device/net/*; do
         [ -d "$netdev" ] || continue
