@@ -18,6 +18,7 @@
 ssl/             acme.sh + DNS-01 证书签发/部署/卸载
 linux-laptop/    Linux 笔记本合盖不睡眠、S4 休眠唤醒与 WiFi 抓包配置
 macos-backup/    macOS 开发环境备份 / 恢复（Intel↔ARM 换机迁移）
+utils/           源自 fork、重写后通用的小工具（详见 utils/README.md）
 AUDIT.md         融合取舍明细
 ```
 
@@ -43,6 +44,9 @@ sudo ./ssl/uninstall-acme.sh
 # macOS 换机备份 / 恢复（详见 macos-backup/README.md）
 ./macos-backup/macos_backup_arm.sh ~/iCloud/
 ./macos-backup/macos_restore_arm2arm.sh dev_backup_xxx.tar.gz --dry-run
+
+# 通用小工具（autoindex 链接提取、aria2 提交、批量归档等）
+./utils/autoindex-links.sh https://example.com/downloads/
 ```
 
 ## 注意

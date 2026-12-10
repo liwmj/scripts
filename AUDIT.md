@@ -14,30 +14,25 @@
 | deploy | `LICENSE` | `LICENSE` | MIT 许可 |
 | 本地备份 | `kali-sleep-config-backup/*` | `linux-laptop/` | 已在真机验证：合盖不睡眠、S4 插电唤醒、WiFi monitor 自动恢复、WiFi 省电关闭；新增 `restore.sh` 一键上传。4 个文件均非品牌/发行版专属，2026-12-10 从 `kali-thinkpad/` 重命名 |
 | `liwmj/macos-backup-and-restore` | 4 个 .sh + README + `sdk_personal.local.example` | `macos-backup/` | 2026-09 仍在维护，零配置 SDK 探测、明确不备份私钥/Keychain/token，脚本 `bash -n` 通过；原仓库保留不动 |
+| fork `xdtianyu/scripts` | 11 个通用小脚本，重写为 5 个工具 | `utils/` | 依赖开源工具或纯通用逻辑，去掉作者私人域名/Python2/硬编码凭证后重写纳入；详见 `utils/README.md` |
 
-## 丢弃：liwmj/scripts 全量遗留目录
+## 丢弃：liwmj/scripts 遗留目录中不符合收录标准的部分
 
-补充核查（2026-12-10）：逐文件打开 133 个文件后确认，除下表的大类理由外，
-还有两条全局性理由：
-
-- **署名归属**：这些脚本是上游 `xdtianyu/scripts` 的资产，不是本仓库作者的原创，
-  整体收进自有仓库存在署名问题。真需要某个功能时应自行重写并注明来源。
-- **边缘案例**：`net/url.sh`（nginx autoindex 转下载链接，5 行且用 `curl -k`）、
-  `zip/d2t.sh` + `d2z.sh`（批量打包子目录，等价于单条 tar/zip 命令，且 `z2t.sh`
-  中 `PARAM = "-i"` 带空格本身有 bug）——理论上仍可用，但过于 trivial 且不符合
-  “与时俱进、可复用”的收录标准，故不保留。
+筛选标准（2026-12-10 用户明确）：**上游署名不是排除理由**，关键是依赖来源。
+依赖作者私人服务（`ip.xdty.org`、`www.xdty.org/resolve.php`、`xdty.org/dl/vps`）的丢弃；
+依赖开源第三方工具或纯通用逻辑的，重写后纳入（见上表 `utils/`）。
 
 | 内容 | 原因 |
 |---|---|
 | `backup/` | `backup.conf` 硬编码 gmail SMTP 账号密码占位、`/root/Dropbox`；`backup.sh` 在 `/opt` 下 `rm -r tmp`，是作者个人 VPS 备份方案 |
 | `ddns/`、`le-dns/`、`lets-encrypt/` | 全部依赖作者私人服务 `ip.xdty.org`、`www.xdty.org/resolve.php`，服务已不可控；ACME v1 时代 hook 已被 acme.sh 官方 DNS 插件取代（即本仓库 `ssl/`） |
 | `ip/` | 过期 GeoIP 数据库与旧 PHP 解析代码 |
-| `net/` | CyanogenMod、YouTube/aria2、Transmission、DownloadHelper 等场景已过时或过私有 |
+| `net/` 中的私人/停运部分 | CyanogenMod（已停运）、YouTube 下载（youtube-dl 已过时）、`net/youtube/*` 硬编码作者 CDN/JSON-RPC/`rm.php` 私有 API、`net/transmission/complete.sh`+`d2z.sh` 硬编码 `/etc/transmission-daemon/` 作者布局、`u2helper/`（私有 tracker cookie）、`sticker/`、`uploader/`。其中纯通用逻辑已重写进 `utils/` |
 | `opensips/` | 特定软交换编译/运维脚本，非通用 |
 | `nginx/` | 默认 nginx 1.10.0（2016 年），`upgrade-nginx-deb.sh` 从作者私人源 `xdty.org/dl/vps` 拉 deb；当前包管理/容器方案已替代 |
-| `speedtest/`、`media/`、`sticker/`、`u2helper/`、`uploader/`、`type/` | 私人项目或一次性工具，不具通用性 |
+| `speedtest/`、`type/` | 依赖作者图表服务 / Python2 打字测试，一次性工具 |
 | `ssh/` | 含一枚**真实 SSH 公钥** `authorized_keys`；`sshrc.sh`/`pam.sh` 硬编码作者 gmail 和私人回调 `xdty.org/mail.php`。最该丢弃的一类 |
-| `py/`、`zip/`、`localrt.sh`、`newuser.sh`、`trcp.sh` | 上游 2015 年前后通用小脚本，功能 trivial 或已被现代工具替代 |
+| `py/`、`zip/r2t.sh`、`zip/z2t.sh`、`localrt.sh`、`trcp.sh` | `py/` 依赖作者 rtmpweb 项目；`r2t/z2t` 依赖 ImageMagick 转图的极窄场景；`localrt.sh` 硬编码内网段；`trcp.sh` 硬编码 `/media/smb` 等私人路径。`url.sh`/`d2t.sh`/`d2z.sh`/`newuser.sh` 等通用逻辑已重写进 `utils/` |
 
 ## 丢弃：liwmj/deploy 部分目录
 
@@ -56,11 +51,13 @@
 - 新建自有仓库 `liwmj/scripts`，public，默认分支 `main`，已推送 13 个文件、1 个初始提交 `5fecb09`。
 - 当前 `gh` token 缺少 `delete_repo` scope，因此 `liwmj/scripts-fork-archive` 尚未删除；需补齐权限后删除，或在 GitHub 网页端删除。
 - `liwmj/deploy` 本轮未改动。
+- 2026-12-10 追加：按用户修订的筛选标准，从 fork 中重写纳入 5 个通用工具到 `utils/`，并在 `utils/README.md` 记录来源、依赖和自测结果。
 
 ## 结论
 
-新仓库保留三类资产：
+新仓库保留四类资产：
 
 1. 仍可维护、参数化后通用的 SSL 自动化脚本。
 2. 经过真机验证的 Linux 笔记本休眠唤醒与 WiFi 抓包配置样板。
 3. 零配置、跨架构（Intel↔ARM）的 macOS 开发环境备份 / 恢复脚本。
+4. 源自 fork、依赖开源工具、重写后通用的小工具集（`utils/`）。
