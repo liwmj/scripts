@@ -12,20 +12,31 @@
 | deploy | `ssl/install-acme.sh` | `ssl/install-acme.sh` | 2026 年仍在维护，交互/非交互皆可用，支持阿里云/腾讯云 DNS-01、ECC 证书、Docker Nginx reload |
 | deploy | `ssl/uninstall-acme.sh` | `ssl/uninstall-acme.sh` | 幂等卸载，不删除已部署证书 |
 | deploy | `LICENSE` | `LICENSE` | MIT 许可 |
-| 本地备份 | `kali-sleep-config-backup/*` | `kali-thinkpad/` | 已在真机验证：合盖不睡眠、S4 插电唤醒、WiFi monitor 自动恢复、WiFi 省电关闭；新增 `restore.sh` 用于一键上传到远端 |
+| 本地备份 | `kali-sleep-config-backup/*` | `linux-laptop/` | 已在真机验证：合盖不睡眠、S4 插电唤醒、WiFi monitor 自动恢复、WiFi 省电关闭；新增 `restore.sh` 一键上传。4 个文件均非品牌/发行版专属，2026-12-10 从 `kali-thinkpad/` 重命名 |
 | `liwmj/macos-backup-and-restore` | 4 个 .sh + README + `sdk_personal.local.example` | `macos-backup/` | 2026-09 仍在维护，零配置 SDK 探测、明确不备份私钥/Keychain/token，脚本 `bash -n` 通过；原仓库保留不动 |
 
 ## 丢弃：liwmj/scripts 全量遗留目录
 
+补充核查（2026-12-10）：逐文件打开 133 个文件后确认，除下表的大类理由外，
+还有两条全局性理由：
+
+- **署名归属**：这些脚本是上游 `xdtianyu/scripts` 的资产，不是本仓库作者的原创，
+  整体收进自有仓库存在署名问题。真需要某个功能时应自行重写并注明来源。
+- **边缘案例**：`net/url.sh`（nginx autoindex 转下载链接，5 行且用 `curl -k`）、
+  `zip/d2t.sh` + `d2z.sh`（批量打包子目录，等价于单条 tar/zip 命令，且 `z2t.sh`
+  中 `PARAM = "-i"` 带空格本身有 bug）——理论上仍可用，但过于 trivial 且不符合
+  “与时俱进、可复用”的收录标准，故不保留。
+
 | 内容 | 原因 |
 |---|---|
-| `backup/`、`ddns/`、`le-dns/`、`lets-encrypt/` | 旧备份/DDNS/证书脚本，供应商 API 与 acme.sh 用法均已过时；配置含私有域名/路径 |
+| `backup/` | `backup.conf` 硬编码 gmail SMTP 账号密码占位、`/root/Dropbox`；`backup.sh` 在 `/opt` 下 `rm -r tmp`，是作者个人 VPS 备份方案 |
+| `ddns/`、`le-dns/`、`lets-encrypt/` | 全部依赖作者私人服务 `ip.xdty.org`、`www.xdty.org/resolve.php`，服务已不可控；ACME v1 时代 hook 已被 acme.sh 官方 DNS 插件取代（即本仓库 `ssl/`） |
 | `ip/` | 过期 GeoIP 数据库与旧 PHP 解析代码 |
 | `net/` | CyanogenMod、YouTube/aria2、Transmission、DownloadHelper 等场景已过时或过私有 |
 | `opensips/` | 特定软交换编译/运维脚本，非通用 |
-| `nginx/` | 旧版 nginx 升级脚本，当前发行版包管理/容器方案已替代 |
+| `nginx/` | 默认 nginx 1.10.0（2016 年），`upgrade-nginx-deb.sh` 从作者私人源 `xdty.org/dl/vps` 拉 deb；当前包管理/容器方案已替代 |
 | `speedtest/`、`media/`、`sticker/`、`u2helper/`、`uploader/`、`type/` | 私人项目或一次性工具，不具通用性 |
-| `ssh/` | 包含个人登录通知接口和邮箱占位，且行为私有化 |
+| `ssh/` | 含一枚**真实 SSH 公钥** `authorized_keys`；`sshrc.sh`/`pam.sh` 硬编码作者 gmail 和私人回调 `xdty.org/mail.php`。最该丢弃的一类 |
 | `py/`、`zip/`、`localrt.sh`、`newuser.sh`、`trcp.sh` | 上游 2015 年前后通用小脚本，功能 trivial 或已被现代工具替代 |
 
 ## 丢弃：liwmj/deploy 部分目录
@@ -51,5 +62,5 @@
 新仓库保留三类资产：
 
 1. 仍可维护、参数化后通用的 SSL 自动化脚本。
-2. 经过真机验证、但明确标注为设备样板的 Kali ThinkPad 休眠唤醒配置。
+2. 经过真机验证的 Linux 笔记本休眠唤醒与 WiFi 抓包配置样板。
 3. 零配置、跨架构（Intel↔ARM）的 macOS 开发环境备份 / 恢复脚本。

@@ -16,7 +16,7 @@
 
 ```text
 ssl/             acme.sh + DNS-01 证书签发/部署/卸载
-kali-thinkpad/   Kali ThinkPad 合盖不睡眠与 S4 休眠唤醒配置示例
+linux-laptop/    Linux 笔记本合盖不睡眠、S4 休眠唤醒与 WiFi 抓包配置
 macos-backup/    macOS 开发环境备份 / 恢复（Intel↔ARM 换机迁移）
 AUDIT.md         融合取舍明细
 ```
@@ -37,8 +37,8 @@ sudo ./ssl/install-acme.sh \
 # 卸载 acme.sh（保留已部署证书）
 sudo ./ssl/uninstall-acme.sh
 
-# 恢复 Kali ThinkPad 配置到指定 SSH 主机
-./kali-thinkpad/restore.sh kali
+# 恢复笔记本休眠/抓包配置到指定 SSH 主机
+./linux-laptop/restore.sh kali
 
 # macOS 换机备份 / 恢复（详见 macos-backup/README.md）
 ./macos-backup/macos_backup_arm.sh ~/iCloud/
@@ -48,7 +48,7 @@ sudo ./ssl/uninstall-acme.sh
 ## 注意
 
 - 不要把 AccessKey、SecretKey、邮箱、域名等敏感信息写进仓库；用命令行参数或环境变量传入。
-- `kali-thinkpad/` 是具体设备配置样板，不是通用 Linux 配置；复用时请按硬件/发行版调整。
+- `linux-laptop/` 是 systemd-logind + NetworkManager 的笔记本配置样板；S4 唤醒能力取决于硬件，复用时请重新验证。
 ## 仓库
 
 - 地址：https://github.com/liwmj/scripts

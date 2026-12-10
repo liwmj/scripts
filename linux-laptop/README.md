@@ -1,6 +1,9 @@
-# Kali ThinkPad 休眠与抓包配套配置
+# Linux 笔记本休眠与抓包配套配置
 
-这是具体设备样板，来源是 2026-12-09 Kali ThinkPad 上验证通过的 4 个配置文件。
+适用于 systemd-logind + NetworkManager 的 Linux 笔记本，不是某个发行版或品牌专属。
+来源是 2026-12-09 一台 Kali ThinkPad 上真机验证通过的 4 个配置文件；其中
+S4 唤醒、合盖策略、WiFi 省电关闭对硬件无特殊要求，只有 `98-wifi-monitor`
+按 USB VID/PID 识别 MT7612U 抓包网卡。
 
 ## 已验证结论
 
@@ -42,4 +45,6 @@ ssh kali 'cat /sys/class/power_supply/AC/power/wakeup'
 # enabled
 ```
 
-注意：这是一台 ThinkPad 的实测配置，不是所有 Linux 笔记本通用配置。换硬件后请重新验证 S4 唤醒能力。
+注意：配置来自一台 ThinkPad 的实测，S4 插电唤醒能力取决于具体硬件/BIOS，
+换机器后请重新验证。`98-wifi-monitor` 只识别 MT7612U（0e8d:7612），
+其它抓包网卡需按同样模式修改 modalias 匹配。

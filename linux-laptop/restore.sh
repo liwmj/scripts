@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 
 ###############################################################################
-# Restore Kali ThinkPad power / WiFi capture configuration to a remote host.
+# Restore Linux laptop power / WiFi capture configuration to a remote host.
 #
 # Usage:
 #   ./restore.sh [ssh-host]
@@ -46,7 +46,7 @@ echo "[INFO] Target host: ${HOST}"
 echo "[INFO] Checking SSH connectivity..."
 ssh "$HOST" true
 
-REMOTE_TMP="$(ssh "$HOST" 'mktemp -d /tmp/kali-thinkpad.XXXXXX')"
+REMOTE_TMP="$(ssh "$HOST" 'mktemp -d /tmp/linux-laptop-config.XXXXXX')"
 cleanup() {
     ssh "$HOST" "rm -rf -- '${REMOTE_TMP}'" >/dev/null 2>&1 || true
 }
