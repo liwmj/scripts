@@ -46,6 +46,21 @@ echo "[INFO] Target host: ${HOST}"
 echo "[INFO] Checking SSH connectivity..."
 ssh "$HOST" true
 
+# Non-interactive scp/ssh cannot answer a sudo password prompt. Fail early with
+# actionable guidance instead of a confusing "sudo: a terminal is required".
+if ! ssh "$HOST" 'sudo -n true' >/dev/null 2>&1; then
+    cat >&2 <<EOF
+[ERROR] sudo on ${HOST} needs a password, but this script runs non-interactively.
+Options:
+  1. Enable passwordless sudo for this user on the target host (recommended
+     for repeatable restores), then re-run this script.
+  2. Run the script in an interactive SSH session with a tty:
+       ssh -t ${HOST} 'bash -s' < ./restore.sh
+     and answer the sudo prompt manually.
+EOF
+    exit 1
+fi
+
 REMOTE_TMP="$(ssh "$HOST" 'mktemp -d /tmp/linux-laptop-config.XXXXXX')"
 cleanup() {
     ssh "$HOST" "rm -rf -- '${REMOTE_TMP}'" >/dev/null 2>&1 || true
